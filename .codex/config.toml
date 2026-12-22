@@ -1,0 +1,16 @@
+# Codex project settings for WebCode-AI-Team.
+# Codex loads the project .codex/ folder (this file and .codex/agents/) only after you mark the
+# project as trusted (it asks on the first start in this folder).
+
+# Agents write files inside the kit; ask before anything outside it.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+# Needed for npm installs, Fontsource fonts and the inspiration tool (galleries, live sites).
+network_access = true
+
+[agents]
+# The orchestrator starts at most 3 subagents at once (art directors, reviewers).
+max_threads = 6
+max_depth = 1

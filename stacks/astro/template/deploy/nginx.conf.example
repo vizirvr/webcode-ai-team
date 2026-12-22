@@ -1,0 +1,19 @@
+# Merge with the existing HTTPS server block; replace root and server_name.
+# Include your distribution's mime.types in http{} (JS must be text/javascript/application/javascript).
+server {
+  listen 80;
+  server_name example.com;
+  root /srv/site/dist;
+  index index.html;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
+  location / { try_files $uri $uri/ =404; }
+  # Enable ONLY when the optional gateway is deployed. Configure HTTPS before real form use.
+  # location = /api/leads {
+  #   client_max_body_size 8k;
+  #   proxy_pass http://127.0.0.1:8787;
+  #   proxy_set_header Host $host;
+  #   proxy_set_header X-Forwarded-For $remote_addr;
+  # }
+  # Metrica requires its documented script/connect/img origins in CSP; add only when selected.
+}

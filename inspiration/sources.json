@@ -1,0 +1,84 @@
+{
+  "_note": "Galleries the art directors browse. 'url' is opened by `inspire browse <id>`. 'categories' are appended as url + category + '/'. good_for: tags matched against a seed. Check robots and terms of each site; browse at human pace, for private study only.",
+  "sources": [
+    {
+      "id": "awwwards",
+      "name": "Awwwards — Sites of the Day",
+      "url": "https://www.awwwards.com/websites/",
+      "categoryUrl": "https://www.awwwards.com/websites/{category}/",
+      "categories": ["architecture", "fashion", "food-drink", "real-estate", "e-commerce", "culture-education", "health-beauty", "technology", "design-agencies", "photography", "music-sound", "sports", "illustration", "magazine-newspaper-blog", "institutions"],
+      "detailHost": "awwwards.com",
+      "good_for": ["expressive", "motion", "agency", "experimental", "3d", "portfolio", "luxury"]
+    },
+    {
+      "id": "godly",
+      "name": "Godly",
+      "url": "https://godly.website/",
+      "detailHost": "godly.website",
+      "good_for": ["expressive", "motion", "typographic", "startup", "experimental"]
+    },
+    {
+      "id": "siteinspire",
+      "name": "Siteinspire",
+      "url": "https://www.siteinspire.com/",
+      "detailHost": "siteinspire.com",
+      "good_for": ["editorial", "calm", "corporate", "architecture", "culture", "typographic", "minimal"]
+    },
+    {
+      "id": "landbook",
+      "name": "Land-book",
+      "url": "https://land-book.com/",
+      "detailHost": "land-book.com",
+      "good_for": ["landing", "product", "saas", "services", "conversion"]
+    },
+    {
+      "id": "onepagelove",
+      "name": "One Page Love",
+      "url": "https://onepagelove.com/",
+      "detailHost": "onepagelove.com",
+      "good_for": ["landing", "single-page", "event", "personal", "small-business"]
+    },
+    {
+      "id": "lapa",
+      "name": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/",
+      "detailHost": "lapa.ninja",
+      "good_for": ["landing", "product", "saas", "illustration", "conversion"]
+    },
+    {
+      "id": "httpster",
+      "name": "Httpster",
+      "url": "https://httpster.net/",
+      "detailHost": "httpster.net",
+      "good_for": ["typographic", "experimental", "brutalist", "portfolio", "culture"]
+    },
+    {
+      "id": "minimalgallery",
+      "name": "Minimal Gallery",
+      "url": "https://minimal.gallery/",
+      "detailHost": "minimal.gallery",
+      "good_for": ["minimal", "calm", "luxury", "editorial", "architecture", "portfolio"]
+    },
+    {
+      "id": "cssda",
+      "name": "CSS Design Awards",
+      "url": "https://www.cssdesignawards.com/",
+      "detailHost": "cssdesignawards.com",
+      "good_for": ["expressive", "motion", "agency", "ux"]
+    },
+    {
+      "id": "typewolf",
+      "name": "Typewolf — Site of the Day",
+      "url": "https://www.typewolf.com/site-of-the-day",
+      "detailHost": "typewolf.com",
+      "good_for": ["typographic", "editorial", "type-pairing", "serif", "luxury"]
+    },
+    {
+      "id": "fontsinuse",
+      "name": "Fonts In Use — web",
+      "url": "https://fontsinuse.com/formats/9/web",
+      "detailHost": "fontsinuse.com",
+      "good_for": ["typographic", "type-pairing", "culture", "identity"]
+    }
+  ]
+}

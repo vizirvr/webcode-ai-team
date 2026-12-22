@@ -1,0 +1,32 @@
+{
+  "_note": "Hand-picked families grouped by type voice. tools/build-font-pool.mjs keeps only those whose real metadata lists the 'cyrillic' subset (cyrillic-ext alone does not cover Russian) and writes catalog/fonts-cyrillic.json. Add families here, never straight into the pool.",
+  "voices": {
+    "grotesk": ["Inter Tight", "Inter", "Golos Text", "Onest", "Geologica", "Commissioner", "Wix Madefor Display", "Wix Madefor Text", "Akt", "Roboto Flex", "Arimo", "IBM Plex Sans", "Geist", "Ubuntu Sans", "Overpass", "Istok Web", "Sofia Sans"],
+    "geometric": ["Manrope", "Montserrat", "Montserrat Alternates", "Jost", "Raleway", "Didact Gothic", "Exo 2", "Poiret One", "Advent Pro", "Tenor Sans"],
+    "humanist": ["PT Sans", "PT Sans Caption", "Fira Sans", "Open Sans", "Noto Sans", "Source Sans 3", "Ysabeau", "Ysabeau Office", "Ysabeau Infant", "Philosopher", "Arsenal", "Alegreya Sans", "Ubuntu", "Mulish", "Scada", "Lunasima", "Ruda"],
+    "rounded": ["Nunito", "Comfortaa", "M PLUS Rounded 1c", "Rubik", "Balsamiq Sans"],
+    "serif-display": ["Playfair Display", "Playfair", "Cormorant", "Cormorant Garamond", "Cormorant Infant", "Cormorant SC", "Prata", "Yeseva One", "Forum", "Ledger", "Old Standard TT", "Bona Nova", "Oranienbaum", "Alice", "Kurale", "Gabriela", "Playfair Display SC", "Vollkorn SC"],
+    "serif-text": ["PT Serif", "Lora", "Merriweather", "Source Serif 4", "Literata", "Alegreya", "EB Garamond", "Spectral", "Noto Serif", "Piazzolla", "Vollkorn", "Gentium Book Plus", "Brygada 1918", "Roboto Serif", "IBM Plex Serif", "Tinos"],
+    "slab": ["Roboto Slab", "Podkova", "Bitter", "Kelly Slab", "Ruslan Display"],
+    "condensed": ["Oswald", "Roboto Condensed", "PT Sans Narrow", "Fira Sans Condensed", "Fira Sans Extra Condensed", "Sofia Sans Condensed", "Sofia Sans Extra Condensed", "Sofia Sans Semi Condensed", "Yanone Kaffeesatz", "Cuprum"],
+    "wide": ["Unbounded", "Dela Gothic One", "Russo One", "Prosto One", "Rubik Mono One", "Seymour One", "Climate Crisis", "Days One"],
+    "mono": ["JetBrains Mono", "IBM Plex Mono", "Fira Code", "Fira Mono", "PT Mono", "Roboto Mono", "Ubuntu Mono", "Source Code Pro", "Martian Mono", "Cousine", "Geist Mono", "Victor Mono"],
+    "script-accent": ["Caveat", "Marck Script", "Bad Script", "Neucha", "Pacifico", "Lobster", "Great Vibes", "Amatic SC", "Comforter", "Pangolin", "Shantell Sans", "Underdog"],
+    "techno": ["Tektur", "Jura", "Play", "Press Start 2P", "Pixelify Sans", "Tiny5", "Handjet", "Stalinist One", "Train One", "Oi", "Rubik Doodle Shadow", "Rubik Wet Paint"]
+  },
+  "bodyVoices": ["grotesk", "geometric", "humanist", "rounded", "serif-text", "mono"],
+  "pairWith": {
+    "grotesk": ["grotesk", "serif-text", "mono", "humanist"],
+    "geometric": ["geometric", "humanist", "serif-text", "grotesk"],
+    "humanist": ["humanist", "serif-text", "grotesk"],
+    "rounded": ["rounded", "humanist", "grotesk"],
+    "serif-display": ["grotesk", "humanist", "serif-text", "geometric"],
+    "serif-text": ["serif-text", "grotesk", "humanist"],
+    "slab": ["humanist", "grotesk", "serif-text"],
+    "condensed": ["grotesk", "humanist", "serif-text"],
+    "wide": ["grotesk", "humanist", "mono"],
+    "mono": ["mono", "grotesk", "serif-text"],
+    "script-accent": ["serif-text", "humanist", "grotesk"],
+    "techno": ["grotesk", "mono"]
+  }
+}

@@ -1,0 +1,22 @@
+---
+import Seo from '../components/Seo.astro';
+import Icon from '../components/Icon.astro';
+// Import LeadForm/Metrika only when their modules are selected and configured.
+---
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><Seo title="Основа сайта" description="Замените текст и оформление по INFO заказчика." /></head>
+<body><main>
+  <h1>Основа сайта Astro</h1><p>Это техническая заготовка, а не готовый дизайн.</p>
+  <div class="cta-row"><a class="button" href="/blog/welcome/">Читать статью <Icon name="arrow"/></a><button type="button" id="motion-button">Попробовать движение <Icon name="spark"/></button></div>
+  <div id="motion-demo" aria-hidden="true"></div>
+</main></body></html>
+<script src="../scripts/motion-demo.ts"></script>
+<style is:global>
+  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,sans-serif; line-height:1.5; color:#16232b; background:#fafaf7; }
+  main { max-width:64rem; margin:auto; padding:clamp(1rem,5vw,4rem); }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+  .button,button { display:inline-flex; flex:0 1 auto; width:auto; align-items:center; justify-content:center; gap:.6rem; min-height:2.75rem; padding:.7rem 1.1rem; border:1px solid #163d46; border-radius:.65rem; background:#163d46; color:white; font:inherit; text-decoration:none; cursor:pointer; }
+  :focus-visible { outline:3px solid #b05f00; outline-offset:3px; }
+  #motion-demo { width:3rem; height:3rem; background:#cf702d; margin-top:2rem; border-radius:.5rem; }
+  @media(max-width:25rem) { .cta-row { align-items:stretch; } .cta-row>* { max-width:100%; } }
+</style>

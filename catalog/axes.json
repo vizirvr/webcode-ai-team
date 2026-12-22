@@ -1,0 +1,145 @@
+{
+  "_note": "Independent design axes. Each value has a boldness level 1-5: the roll only uses values whose level <= the brief's boldness + 1. Descriptions are read by art directors; archetypes are explained in catalog/archetypes.md, sections in catalog/sections/.",
+  "axes": {
+    "archetype": {
+      "story-scroll": { "bold": 2, "say": "one long scroll that tells the story chapter by chapter" },
+      "poster": { "bold": 4, "say": "each screen is a poster: one big idea, huge type or image, little else" },
+      "editorial-longread": { "bold": 2, "say": "magazine article logic: columns, pull quotes, captions, rhythm of text and image" },
+      "catalogue-grid": { "bold": 1, "say": "the offer itself is the page: a browsable grid of products or services" },
+      "tool-first": { "bold": 2, "say": "a working calculator, configurator or booking widget IS the hero" },
+      "index-list": { "bold": 3, "say": "a typographic index or table of contents; rows reveal detail on hover or tap" },
+      "split-sticky": { "bold": 2, "say": "one half stays fixed (image or title) while the other half scrolls" },
+      "magazine-cover": { "bold": 3, "say": "first screen composed like a printed cover: masthead, coverlines, one image" },
+      "horizontal-gallery": { "bold": 4, "say": "a sideways track of panels or photos as the main movement" },
+      "map-first": { "bold": 3, "say": "a map, plan or diagram of places is the main navigation" },
+      "timeline": { "bold": 3, "say": "content arranged on a time axis: history, process or schedule" },
+      "bento-board": { "bold": 2, "say": "a board of differently sized tiles, each a fact, photo or action" },
+      "manifesto": { "bold": 4, "say": "a strong statement in big type, read line by line, proof follows" },
+      "case-led": { "bold": 2, "say": "real cases first: each project or client story is a full chapter" },
+      "chaptered": { "bold": 3, "say": "clearly numbered chapters with their own colour or layout" },
+      "product-stage": { "bold": 3, "say": "one object on a stage, turned and explained as you scroll" },
+      "directory": { "bold": 1, "say": "a practical directory: filters, lists, contact details first" },
+      "conversation": { "bold": 4, "say": "the page reads like a dialogue of questions and answers with the visitor" }
+    },
+    "grid": {
+      "strict-modular": { "bold": 1, "say": "visible strict columns, everything aligned" },
+      "asymmetric": { "bold": 3, "say": "deliberately uneven columns and offsets" },
+      "overlapping": { "bold": 4, "say": "images and text overlap and break the grid" },
+      "single-column": { "bold": 2, "say": "one narrow reading column, generous margins" },
+      "wide-margins": { "bold": 2, "say": "editorial grid with a wide margin column for notes and captions" }
+    },
+    "density": {
+      "airy": { "bold": 2, "say": "lots of space, few elements per screen" },
+      "balanced": { "bold": 1, "say": "regular rhythm" },
+      "dense": { "bold": 3, "say": "information-rich, compact, many items per screen" }
+    },
+    "typeVoice": {
+      "grotesk": { "bold": 1, "say": "neutral or neo-grotesque sans" },
+      "geometric": { "bold": 2, "say": "circles and straight lines, constructed sans" },
+      "humanist": { "bold": 1, "say": "calligraphic, warm sans" },
+      "rounded": { "bold": 2, "say": "soft rounded terminals" },
+      "serif-display": { "bold": 2, "say": "high-contrast or characterful display serif" },
+      "serif-text": { "bold": 1, "say": "bookish text serif used even for headlines" },
+      "slab": { "bold": 3, "say": "slab serif, sturdy and mechanical" },
+      "condensed": { "bold": 3, "say": "tall narrow letters, poster energy" },
+      "wide": { "bold": 4, "say": "extended, wide letters" },
+      "mono": { "bold": 3, "say": "monospaced as the main voice" },
+      "script-accent": { "bold": 4, "say": "handwriting or script as an accent beside a text face" },
+      "techno": { "bold": 5, "say": "pixel, stencil or sci-fi display" }
+    },
+    "paletteStrategy": {
+      "mono-accent": { "bold": 1, "say": "neutrals plus one strong accent" },
+      "duotone": { "bold": 3, "say": "two colours do everything" },
+      "earth": { "bold": 2, "say": "clay, olive, sand, soot" },
+      "high-chroma": { "bold": 4, "say": "saturated colours used boldly" },
+      "pastel": { "bold": 2, "say": "light, soft tints" },
+      "ink-on-colour": { "bold": 3, "say": "the background is a colour; text is dark ink of the same hue" },
+      "deep-dark": { "bold": 2, "say": "tinted dark backgrounds, light text, a bright accent" },
+      "photo-derived": { "bold": 2, "say": "colours sampled from the main photography" },
+      "primary-triad": { "bold": 4, "say": "three primaries, Bauhaus-like" }
+    },
+    "contrast": {
+      "soft": { "bold": 1, "say": "gentle value steps" },
+      "medium": { "bold": 1, "say": "clear but calm" },
+      "stark": { "bold": 3, "say": "maximum value contrast" }
+    },
+    "theme": {
+      "light": { "bold": 1, "say": "light background" },
+      "dark": { "bold": 2, "say": "dark background" },
+      "colour-field": { "bold": 3, "say": "a saturated colour as the background" }
+    },
+    "hero": {
+      "full-bleed-photo": { "bold": 1, "say": "one photo fills the first screen" },
+      "type-only": { "bold": 3, "say": "typography alone carries the first screen" },
+      "product-cutout": { "bold": 2, "say": "the object cut out on a plain field" },
+      "interactive-tool": { "bold": 2, "say": "a working tool in the first screen" },
+      "illustration": { "bold": 3, "say": "drawn or painted image" },
+      "collage": { "bold": 4, "say": "several images and type layered" },
+      "video-loop": { "bold": 3, "say": "a short muted loop" },
+      "big-number": { "bold": 3, "say": "one meaningful figure as the visual" },
+      "split-photo-text": { "bold": 1, "say": "photo and text side by side (use only when nothing else fits)" },
+      "photo-strip": { "bold": 3, "say": "a row or wall of several photos" },
+      "map-or-plan": { "bold": 3, "say": "a map, floor plan or diagram" }
+    },
+    "nav": {
+      "top-bar": { "bold": 1, "say": "classic horizontal bar" },
+      "side-rail": { "bold": 3, "say": "vertical rail on the left or right" },
+      "floating-pill": { "bold": 2, "say": "small floating capsule menu" },
+      "bottom-dock": { "bold": 3, "say": "menu docked at the bottom, thumb-friendly" },
+      "fullscreen-menu": { "bold": 2, "say": "one button opens a full-screen menu" },
+      "inline-index": { "bold": 3, "say": "the page index sits inside the first screen as content" },
+      "corner-split": { "bold": 4, "say": "logo, menu and action in different corners" }
+    },
+    "shape": {
+      "sharp": { "bold": 1, "say": "square corners, hairlines" },
+      "soft-round": { "bold": 1, "say": "moderate radius" },
+      "pill": { "bold": 2, "say": "capsules and circles" },
+      "mixed-rule": { "bold": 3, "say": "sharp containers, round controls, one clear rule" },
+      "organic": { "bold": 4, "say": "irregular, hand-made or blob shapes" },
+      "cut-corner": { "bold": 4, "say": "chamfered or notched corners" }
+    },
+    "imagery": {
+      "documentary-colour": { "bold": 1, "say": "honest colour photos of real work and people" },
+      "black-white": { "bold": 2, "say": "monochrome photography" },
+      "duotone": { "bold": 3, "say": "photos mapped to two brand colours" },
+      "cut-out": { "bold": 3, "say": "objects or people cut out of their background" },
+      "illustration": { "bold": 3, "say": "drawn images" },
+      "3d-render": { "bold": 4, "say": "rendered objects" },
+      "texture-material": { "bold": 3, "say": "close-ups of materials, paper, grain" },
+      "typographic": { "bold": 3, "say": "almost no images; type and colour carry it" }
+    },
+    "motion": {
+      "none": { "bold": 1, "say": "static; only state changes" },
+      "orchestrated-load": { "bold": 2, "say": "one composed entrance on load, then calm" },
+      "scroll-linked": { "bold": 4, "say": "elements tied to scroll progress" },
+      "micro-only": { "bold": 1, "say": "only feedback on hover, press, open" },
+      "kinetic-type": { "bold": 4, "say": "moving type: marquee, rolling numbers, letter animation" }
+    }
+  },
+  "signatureHints": [
+    "one giant number that matters to the visitor",
+    "hand-written annotations on photos",
+    "a price board like a split-flap display",
+    "a ruler or measurement grid as decoration that carries real sizes",
+    "photos stacked like prints that shuffle",
+    "a sticky label that follows the reader with the main action",
+    "outlined giant type behind the content",
+    "paper or fabric texture under everything",
+    "stamps and seals with real facts",
+    "colour blocks that change per chapter",
+    "a working mini-tool in the hero",
+    "captions in the margin like a museum",
+    "a live clock, timetable or queue status",
+    "before / after slider on real work",
+    "a map drawn in the brand's own style",
+    "a ticket, receipt or label as the card format",
+    "type set along a curve or a path",
+    "one illustrated mascot used sparingly",
+    "a contents index that stays visible",
+    "a large quote set like a poster",
+    "numbers counting real things, not vanity metrics",
+    "an x-ray or blueprint view of the product",
+    "photography cropped extremely tight",
+    "a horizontal ticker of real news or slots"
+  ]
+}

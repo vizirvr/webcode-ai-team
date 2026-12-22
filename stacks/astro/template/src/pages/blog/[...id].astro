@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Seo from '../../components/Seo.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.published <= new Date());
+  return posts.map(post => ({ params: { id: post.id }, props: { post } }));
+}
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><Seo title={post.data.title} description={post.data.description} type="article" /></head><body><main><article><h1>{post.data.title}</h1><time datetime={post.data.published.toISOString()}>{post.data.published.toLocaleDateString('ru-RU')}</time><Content /></article></main></body></html>

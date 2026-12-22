@@ -1,0 +1,12 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { rubles,fromRubles,yookassa,tbankToken,verifyTbankToken } from '../src/lib/payments/providers';
+import { orderInput,totalKopecks } from '../src/lib/order-input';
+import { yookassaReceipt,tbankReceipt,receiptTotal } from '../src/lib/payments/receipt';
+import { boundedJson } from '../src/lib/bounded-json';
+test('money stays in integer minor units',()=>{assert.equal(rubles(101),'1.01');assert.equal(fromRubles('1.01'),101);assert.throws(()=>rubles(0.1));assert.throws(()=>fromRubles('1.001'));assert.throws(()=>totalKopecks([{quantity:100,unitKopecks:2147483647}]));});
+test('customer cannot supply prices or duplicate a cart line',()=>{const item={productId:'123e4567-e89b-42d3-a456-426614174000',quantity:1};assert.equal(orderInput.safeParse({requestKey:crypto.randomUUID(),items:[item,item]}).success,false);assert.equal(orderInput.safeParse({requestKey:crypto.randomUUID(),items:[{...item,price:1}]}).success,false);});
+test('YooKassa verify requires actual paid state and exact currency',async()=>{const fake:typeof fetch=async()=>Response.json({id:'1',status:'waiting_for_capture',paid:false,amount:{value:'10.00',currency:'RUB'},metadata:{orderId:'o'}});assert.equal((await yookassa('shop','secret',fake).verify('1')).status,'pending');});
+test('T-Bank token excludes nested objects and detects tampering',()=>{const payload={TerminalKey:'terminal',PaymentId:'1',Amount:100,Success:true,DATA:{ignored:'yes'}};const Token=tbankToken(payload,'secret');assert.equal(verifyTbankToken({...payload,Token},'secret'),true);assert.equal(verifyTbankToken({...payload,Amount:1,Token},'secret'),false);assert.equal(tbankToken({...payload,DATA:{other:'x'}},'secret'),Token);});
+test('receipt preserves exact line totals and requires merchant tax configuration',()=>{const r={email:'buyer@example.com',items:[{name:'Item',quantity:2,unitKopecks:101}],yooVatCode:1,tbankTax:'none',tbankTaxation:'usn_income'};assert.equal(receiptTotal(r),202);assert.equal(yookassaReceipt(r).items[0].amount.value,'1.01');assert.equal(tbankReceipt(r).Items[0].Amount,202);assert.throws(()=>yookassaReceipt({...r,yooVatCode:undefined}));});
+test('webhook body is bounded even without Content-Length',async()=>{await assert.rejects(()=>boundedJson(new Request('https://example.com',{method:'POST',body:'x'.repeat(200)}),100));assert.deepEqual(await boundedJson(new Request('https://example.com',{method:'POST',body:'{"ok":true}'})),{ok:true});});

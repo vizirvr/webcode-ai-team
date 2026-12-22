@@ -1,0 +1,25 @@
+---
+import { jsonLdText } from '../lib/seo.mjs';
+interface Props {
+  title: string; description: string; pathname?: string;
+  image?: string; noindex?: boolean; type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description, pathname = Astro.url.pathname, image, noindex = false, type = 'website', jsonLd } = Astro.props;
+if (!Astro.site) throw new Error('Configure the real site origin before release');
+const canonical = new URL(pathname, Astro.site);
+canonical.search = ''; canonical.hash = '';
+const safeJson = jsonLd ? jsonLdText(jsonLd) : undefined;
+---
+<title>{title}</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical.href} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:type" content={type} />
+{image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+{safeJson && <script type="application/ld+json" set:html={safeJson} />}

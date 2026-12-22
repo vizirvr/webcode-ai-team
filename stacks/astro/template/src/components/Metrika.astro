@@ -1,0 +1,7 @@
+---
+interface Props { counterId: number; }
+const { counterId } = Astro.props;
+if (!Number.isSafeInteger(counterId) || counterId <= 0) throw new Error('Invalid counter ID');
+---
+<span hidden data-metrika-counter={counterId}></span>
+<script src="../scripts/metrika.ts"></script>

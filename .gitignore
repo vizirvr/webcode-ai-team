@@ -1,0 +1,32 @@
+node_modules/
+tools/node_modules/
+inspiration/refs/
+inspiration/sessions/
+inspiration/sheets/
+projects/*/output/node_modules/
+projects/*/output/dist/
+projects/*/output/.next/
+projects/*/output/.astro/
+projects/*/output/services/*/node_modules/
+projects/*/output/services/*/dist/
+projects/*/output/services/*/data/
+projects/*/design/*/shots/
+projects/*/reports/qa-shots/
+.env
+.env.*
+!.env.example
+
+# Private project inputs, outputs and local history
+projects/*
+!projects/.gitkeep
+registry/sites.jsonl
+.cache/
+.impeccable/
+.claude/settings.local.json
+*.zip
+
+# Optional tool installed per environment
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
+.agents/skills/impeccable/
+.codex/agents/impeccable-*.toml

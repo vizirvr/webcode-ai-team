@@ -1,0 +1,21 @@
+---
+interface Props { endpoint?: string; }
+const { endpoint = '/api/leads' } = Astro.props;
+---
+<form data-lead-form action={endpoint} method="post">
+  <label>Имя <input name="name" autocomplete="name" maxlength="100" required /></label>
+  <label>Телефон <input name="phone" type="tel" autocomplete="tel" maxlength="32" required /></label>
+  <label>Комментарий <textarea name="message" maxlength="1500"></textarea></label>
+  <div class="honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <label><input type="checkbox" name="consent" required /> Согласен с <a href="/privacy/">условиями обработки данных</a></label>
+  <button type="submit">Отправить заявку</button>
+  <p data-status role="status" aria-live="polite"></p>
+  <noscript>Для отправки формы нужен JavaScript. Используйте указанный на сайте телефон.</noscript>
+</form>
+<script src="../scripts/lead-form.ts"></script>
+<style>
+  form { display: grid; gap: 1rem; max-width: 32rem; }
+  label { display: grid; gap: .4rem; } input,textarea { font: inherit; padding: .6rem; }
+  label:has([type=checkbox]) { display:block; } .honeypot { position:absolute; left:-10000px; }
+  button { justify-self:start; }
+</style>
